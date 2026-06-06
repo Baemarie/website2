@@ -1,0 +1,113 @@
+<div id="page-booking" class="page">
+  <div class="phero">
+    <div class="phero-bg" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80')"></div>
+    <div class="phero-ov"></div>
+    <div class="phero-cnt">
+      <span class="stag" style="color:var(--aal)">Planifiez</span>
+      <h1>Votre <em>Voyage</em></h1>
+      <p>Réservez votre expérience camerounaise en quelques étapes simples</p>
+      <div class="bc"><span onclick="nav('home')" style="cursor:pointer;color:rgba(255,255,255,.55)">Accueil</span> <i class="fas fa-chevron-right" style="font-size:10px"></i> <span>Réservation</span></div>
+    </div>
+  </div>
+  <div class="book-page">
+    <div class="book-grid">
+      <div class="book-card">
+        <div class="bsteps">
+          <div class="bstep act" id="bs1"><div class="bsnum">1</div><div class="bslbl">Formule</div></div>
+          <div class="bstep" id="bs2"><div class="bsnum">2</div><div class="bslbl">Infos</div></div>
+          <div class="bstep" id="bs3"><div class="bsnum">3</div><div class="bslbl">Services</div></div>
+          <div class="bstep" id="bs4"><div class="bsnum">4</div><div class="bslbl">Confirmation</div></div>
+        </div>
+
+        <!-- PANEL 1 -->
+        <div class="bpanel on" id="bp1">
+          <h3 class="ftitle">Choisissez votre Formule</h3>
+          <p class="fsub">Sélectionnez la formule qui correspond à vos envies et à votre budget</p>
+          <div class="pkg-grid">
+            <div class="pkg sel" onclick="selPkg(this,'Découverte',550000)" data-base="550000"><div class="pkg-ico"><i class="fas fa-compass"></i></div><div class="pkg-name">Découverte</div><div class="pkg-price">dès 550 000 FCFA</div></div>
+            <div class="pkg" onclick="selPkg(this,'Couples',475000)" data-base="475000"><div class="pkg-ico"><i class="fas fa-heart"></i></div><div class="pkg-name">Couples</div><div class="pkg-price">dès 475 000 FCFA</div></div>
+            <div class="pkg" onclick="selPkg(this,'Family',650000)" data-base="650000"><div class="pkg-ico"><i class="fas fa-people-roof"></i></div><div class="pkg-name">Family</div><div class="pkg-price">dès 650 000 FCFA</div></div>
+            <div class="pkg" onclick="selPkg(this,'Friends',390000)" data-base="390000"><div class="pkg-ico"><i class="fas fa-user-group"></i></div><div class="pkg-name">Friends</div><div class="pkg-price">dès 390 000 FCFA</div></div>
+            <div class="pkg" onclick="selPkg(this,'Safari Premium',950000)" data-base="950000"><div class="pkg-ico"><i class="fas fa-binoculars"></i></div><div class="pkg-name">Safari Premium</div><div class="pkg-price">dès 950 000 FCFA</div></div>
+            <div class="pkg" onclick="selPkg(this,'Grand Tour Luxe',1450000)" data-base="1450000"><div class="pkg-ico"><i class="fas fa-crown"></i></div><div class="pkg-name">Grand Tour Luxe</div><div class="pkg-price">dès 1 450 000 FCFA</div></div>
+          </div>
+          <div class="fg"><label>Destination Souhaitée</label>
+            <select id="b-dest">
+              <option value="">— Toutes destinations —</option>
+              <option>Mont Cameroun</option><option>Kribi – Plages &amp; Chutes de la Lobé</option><option>Limbe – Plages Volcaniques</option><option>Parc National de Waza – Safari</option><option>Chutes d'Ekom Nkam</option><option>Foumban – Ville Royale</option><option>Douala – Capitale Économique</option><option>Yaoundé – Capitale Politique</option><option>Réserve de Dja – UNESCO</option><option>Circuit Complet Cameroun</option>
+            </select>
+          </div>
+          <div class="bnav"><span></span><button class="bbn bbn-nx" onclick="nxtStep(1)">Suivant <i class="fas fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- PANEL 2 -->
+        <div class="bpanel" id="bp2">
+          <h3 class="ftitle">Vos Informations</h3>
+          <p class="fsub">Renseignez vos coordonnées et les détails du séjour</p>
+          <div class="frow"><div class="fg"><label>Prénom</label><input type="text" id="b-fn" placeholder="Jean"></div><div class="fg"><label>Nom</label><input type="text" id="b-ln" placeholder="Dupont"></div></div>
+          <div class="frow"><div class="fg"><label>Email</label><input type="email" id="b-em" placeholder="jean@email.com"></div><div class="fg"><label>Téléphone / WhatsApp</label><input type="tel" id="b-ph" placeholder="+33 6 12 34 56 78"></div></div>
+          <div class="frow"><div class="fg"><label>Date d'Arrivée</label><input type="date" id="b-ar"></div><div class="fg"><label>Date de Départ</label><input type="date" id="b-de"></div></div>
+          <div class="season-box">
+            <strong>Tarification saisonnière automatique</strong>
+            <span>Haute saison : 15 juin–15 septembre et 15 décembre–10 janvier. Multiplicateur appliqué : <b id="season-mult">x1.00</b>.</span>
+          </div>
+          <div class="frow"><div class="fg"><label>Adultes</label><select id="b-ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div><div class="fg"><label>Enfants</label><select id="b-ch"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div></div>
+          <div class="fg"><label>Nationalité</label><input type="text" placeholder="Française, Camerounaise…"></div>
+          <div class="bnav"><button class="bbn bbn-pv" onclick="pvStep(2)"><i class="fas fa-arrow-left"></i> Retour</button><button class="bbn bbn-nx" onclick="nxtStep(2)">Suivant <i class="fas fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- PANEL 3 -->
+        <div class="bpanel" id="bp3">
+          <h3 class="ftitle">Services Additionnels</h3>
+          <p class="fsub">Personnalisez votre séjour avec nos options premium</p>
+          <div class="fg"><label>Hébergement</label><select id="b-ht"><option>Hôtel Standard (inclus)</option><option>Hôtel 4 étoiles (+118 000 FCFA/nuit)</option><option>Hôtel 5 étoiles (+230 000 FCFA/nuit)</option><option>Écolodge en forêt (+79 000 FCFA/nuit)</option><option>Camp Safari traditionnel (+164 000 FCFA/nuit)</option></select></div>
+          <div class="fg"><label>Guide Touristique</label><select><option>Guide de groupe (inclus)</option><option>Guide privé certifié (+131 000 FCFA)</option><option>Guide-Expert bilingue (+230 000 FCFA)</option></select></div>
+          <div class="fg"><label>Transport sur Place</label><select><option>Véhicule partagé (inclus)</option><option>4x4 privé avec chauffeur (+197 000 FCFA)</option><option>Minibus climatisé (+295 000 FCFA)</option></select></div>
+          <div class="fg"><label>Activités Spéciales</label><select><option>Circuit standard (inclus)</option><option>Plongée sous-marine Kribi (+118 000 FCFA)</option><option>Survol en hélicoptère (+394 000 FCFA)</option><option>Baptême de randonnée nocturne (+59 000 FCFA)</option></select></div>
+          <div class="fg"><label>Remarques &amp; Demandes Spéciales</label><textarea placeholder="Régimes alimentaires, anniversaire à célébrer, besoins particuliers…"></textarea></div>
+          <div class="payment-box">
+            <h4>Moyens de paiement</h4>
+            <p>Choisissez un paiement local ou international. Les remboursements sont synchronisés via webhooks de paiement.</p>
+            <div class="pay-grid">
+              <label class="pay-card mtn"><input type="radio" name="payment" value="MTN MoMo" checked> <span>MTN MoMo</span></label>
+              <label class="pay-card orange"><input type="radio" name="payment" value="Orange Money"> <span>Orange Money</span></label>
+              <label class="pay-card wave"><input type="radio" name="payment" value="Wave"> <span>Wave</span></label>
+              <label class="pay-card card"><input type="radio" name="payment" value="Visa/MasterCard"> <span>Visa / MasterCard</span></label>
+            </div>
+            <small>Intégration prête pour API prestataire : création paiement, webhook de confirmation, webhook remboursement.</small>
+          </div>
+          <div class="bnav"><button class="bbn bbn-pv" onclick="pvStep(3)"><i class="fas fa-arrow-left"></i> Retour</button><button class="bbn bbn-nx" onclick="nxtStep(3)">Confirmer <i class="fas fa-check"></i></button></div>
+        </div>
+
+        <!-- PANEL 4 -->
+        <div class="bpanel" id="bp4">
+          <div style="text-align:center;padding:36px 0">
+            <div class="conf-ico"><i class="fas fa-check"></i></div>
+            <h3 class="ftitle" style="text-align:center">Réservation Confirmée !</h3>
+            <p style="color:var(--gr);font-size:15px;margin:12px 0 28px;line-height:1.85">Merci pour votre confiance ! Notre équipe vous contactera sous 24h pour finaliser chaque détail de votre voyage de rêve au Cameroun.</p>
+            <div class="conf-ref"><p>Email de confirmation envoyé</p><span>Référence : MBOA-2026-<strong id="bref">0000</strong></span></div>
+            <div class="ticket-card" id="ticket-card"><div id="ticket-qr" class="ticket-qr"></div><div><strong>Ticket PDF prêt</strong><span>QR code généré automatiquement et disponible hors ligne dans la PWA.</span></div></div>
+            <button class="btn btn-g" type="button" onclick="downloadTicket()"><i class="fas fa-file-pdf"></i> Générer le PDF</button>
+            <a class="btn btn-dk" onclick="nav('home')"><i class="fas fa-home"></i> Retour à l'Accueil</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="book-sum">
+        <h4 class="sum-ttl">Récapitulatif</h4>
+        <div class="sum-row"><span class="sum-lbl">Formule</span><span class="sum-val" id="s-pkg">Découverte</span></div>
+        <div class="sum-row"><span class="sum-lbl">Destination</span><span class="sum-val" id="s-dest">À définir</span></div>
+        <div class="sum-row"><span class="sum-lbl">Voyageurs</span><span class="sum-val" id="s-trav">2 adultes</span></div>
+        <div class="sum-row"><span class="sum-lbl">Durée</span><span class="sum-val" id="s-dur">À définir</span></div>
+        <div class="sum-row"><span class="sum-lbl">Hébergement</span><span class="sum-val">Standard inclus</span></div>
+        <div class="sum-row"><span class="sum-lbl">Saison</span><span class="sum-val" id="s-season">Standard x1.00</span></div>
+        <div class="sum-row"><span class="sum-lbl">Paiement</span><span class="sum-val" id="s-pay">MTN MoMo</span></div>
+        <div class="sum-total"><span class="sum-tl">Total Estimé</span><span class="sum-tp" id="s-price">550 000 FCFA</span></div>
+        <div class="sum-note"><p>Réservation sans frais</p><span>Annulation gratuite 48h avant départ · remboursement par webhook paiement</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /BOOKING -->
+
+<!-- ============================================================ ABOUT -->

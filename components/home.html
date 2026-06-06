@@ -1,0 +1,244 @@
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-slide on" style="background-image:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1920&q=80')"></div>
+    </div>
+    <div class="hero-ov"></div>
+    <div class="hero-cnt">
+      <div class="hero-badge"><i class="fas fa-gem"></i>&nbsp; Découverte du Cameroun</div>
+      <h1 class="hero-title">Découvrez l'<em>Âme</em><br>du Cameroun</h1>
+      <p class="hero-sub">Tourisme Authentique &nbsp;·&nbsp; Expériences Inoubliables</p>
+      <div class="hero-btns">
+        <a class="btn btn-g" onclick="nav('destinations')"><i class="fas fa-compass"></i> Explorer les Destinations</a>
+        <a class="btn btn-o" onclick="nav('booking')"><i class="fas fa-calendar-alt"></i> Réserver un Voyage</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>Défiler</span><div class="hero-scroll-line"></div></div>
+    <div class="hero-dots">
+      <div class="hero-dot on" onclick="goSlide(0)"></div>
+      <div class="hero-dot" onclick="goSlide(1)"></div>
+      <div class="hero-dot" onclick="goSlide(2)"></div>
+      <div class="hero-dot" onclick="goSlide(3)"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-sec">
+    <div class="stats-grid">
+      <div class="stat-item rv"><div class="stat-num" data-t="250" data-s="+">0</div><div class="stat-lbl">Destinations Uniques</div></div>
+      <div class="stat-item rv d1"><div class="stat-num" data-t="5000" data-s="+">0</div><div class="stat-lbl">Voyageurs Satisfaits</div></div>
+      <div class="stat-item rv d2"><div class="stat-num" data-t="8" data-s=" Ans">0</div><div class="stat-lbl">D'Expertise</div></div>
+      <div class="stat-item rv d3"><div class="stat-num" data-t="98" data-s="%">0</div><div class="stat-lbl">Satisfaction Client</div></div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="package-sec" id="packages-home">
+    <div class="sh rv">
+      <span class="stag">Formules de Voyage</span>
+      <h2 class="stitle">Des packages pour chaque <em>façon de voyager</em></h2>
+      <div class="sline"></div>
+      <p class="sdesc">Couples, familles, amis ou explorateurs solo : choisissez une base claire en FCFA, puis personnalisez votre séjour sans changer le parcours de réservation.</p>
+    </div>
+    <div class="package-home-grid">
+      <article class="package-card rv d1">
+        <div class="image-ph">IMAGE À REMPLACER : couple à Kribi</div>
+        <div class="package-card-body"><span class="package-kicker">Couples</span><h3>Évasion Romantique</h3><p>Escapades intimistes, plages, couchers de soleil et hébergements sélectionnés.</p><strong>dès 475 000 FCFA</strong><button onclick="nav('booking')">Réserver</button></div>
+      </article>
+      <article class="package-card rv d2">
+        <div class="image-ph">IMAGE À REMPLACER : famille en découverte</div>
+        <div class="package-card-body"><span class="package-kicker">Family</span><h3>Aventure Famille</h3><p>Rythme souple, sécurité renforcée, activités adaptées aux enfants.</p><strong>dès 650 000 FCFA</strong><button onclick="nav('booking')">Réserver</button></div>
+      </article>
+      <article class="package-card rv d3">
+        <div class="image-ph">IMAGE À REMPLACER : groupe d'amis</div>
+        <div class="package-card-body"><span class="package-kicker">Friends</span><h3>Weekend Entre Amis</h3><p>Transport partagé, expériences urbaines, nature et soirées locales encadrées.</p><strong>dès 390 000 FCFA</strong><button onclick="nav('booking')">Réserver</button></div>
+      </article>
+      <article class="package-card rv d4">
+        <div class="image-ph">IMAGE À REMPLACER : exploration culturelle</div>
+        <div class="package-card-body"><span class="package-kicker">Discovery</span><h3>Afrique en miniature</h3><p>Un condensé de montagnes, plages, chefferies, forêts et safari.</p><strong>dès 550 000 FCFA</strong><button onclick="nav('booking')">Réserver</button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS SHOWCASE -->
+  <section class="dest-home">
+    <div class="sh rv">
+      <span class="stag">Nos Destinations Phares</span>
+      <h2 class="stitle">Explorez le <em>Cameroun</em></h2>
+      <div class="sline"></div>
+      <p class="sdesc">Du Mont Cameroun aux plages de Kribi, découvrez la diversité exceptionnelle de ce joyau d'Afrique Centrale surnommé l'Afrique en miniature.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dc big rv d1" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Mont Cameroun">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Montagne</span>
+          <h3 class="dc-name">Mont Cameroun</h3>
+          <p class="dc-desc">Le sommet le plus haut d'Afrique de l'Ouest (4 095m), un volcan actif avec des paysages lunaires au sommet et une vue imprenable sur le Golfe de Guinée.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="dc rv d2" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Kribi">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Plage</span>
+          <h3 class="dc-name">Kribi</h3>
+          <p class="dc-desc">Plages de sable blanc, eaux cristallines et chutes de la Lobé se jetant directement dans l'océan Atlantique.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="dc rv d3" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" alt="Waza">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Safari</span>
+          <h3 class="dc-name">Parc de Waza</h3>
+          <p class="dc-desc">Éléphants, lions et girafes dans l'un des parcs safari les plus spectaculaires d'Afrique Centrale.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="dc rv d2" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80" alt="Ekom Nkam">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Nature</span>
+          <h3 class="dc-name">Chutes d'Ekom Nkam</h3>
+          <p class="dc-desc">80m de chutes spectaculaires rendues célèbres par le film Tarzan, au cœur d'une forêt tropicale vierge.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="dc rv d3" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1578926288207-a90a5366759d?auto=format&fit=crop&w=800&q=80" alt="Foumban">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Culture</span>
+          <h3 class="dc-name">Foumban</h3>
+          <p class="dc-desc">La capitale artistique du Cameroun avec son palais royal Bamoun, ses musées et ses artisans de renom.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:50px" class="rv">
+      <a class="btn btn-dk" onclick="nav('destinations')"><i class="fas fa-map-marked-alt"></i> Voir toutes les destinations</a>
+    </div>
+  </section>
+
+  <!-- TOP DESTINATIONS -->
+  <section class="top-dest-sec">
+    <div class="sh rv">
+      <span class="stag">Top Destinations</span>
+      <h2 class="stitle">Tendances & Séjours à forte <em>valeur</em></h2>
+      <div class="sline"></div>
+      <p class="sdesc">Des repères commerciaux pour guider le choix sans modifier le contenu principal de vos destinations.</p>
+    </div>
+    <div class="top-dest-grid">
+      <div class="top-dest-block rv d1">
+        <h3>Destinations tendances</h3>
+        <ul>
+          <li><span>IMAGE À REMPLACER</span><strong>Kribi</strong><em>dès 320 000 FCFA</em></li>
+          <li><span>IMAGE À REMPLACER</span><strong>Mont Cameroun</strong><em>dès 410 000 FCFA</em></li>
+          <li><span>IMAGE À REMPLACER</span><strong>Foumban</strong><em>dès 295 000 FCFA</em></li>
+        </ul>
+      </div>
+      <div class="top-dest-block profitable rv d2">
+        <h3>Destinations les plus rentables</h3>
+        <ul>
+          <li><span>IMAGE À REMPLACER</span><strong>Douala Business & Culture</strong><em>Marge optimisée</em></li>
+          <li><span>IMAGE À REMPLACER</span><strong>Circuit Kribi–Lobé</strong><em>Forte demande</em></li>
+          <li><span>IMAGE À REMPLACER</span><strong>Yaoundé–Foumban</strong><em>Excellent panier moyen</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CAMEROON -->
+  <section class="why-sec">
+    <div class="why-grid">
+      <div class="why-img-wrap rv-l">
+        <img class="why-img-main" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Limbe">
+        <div class="why-badge"><strong>10+</strong><span>Écosystèmes</span></div>
+      </div>
+      <div class="why-cnt rv-r">
+        <span class="stag">Pourquoi Choisir</span>
+        <h2 class="stitle">L'Afrique en <em>Miniature</em></h2>
+        <div class="sline"></div>
+        <p>Le Cameroun concentre en un seul pays une diversité extraordinaire : forêts tropicales, volcans actifs, savanes, déserts, plages atlantiques et plus de 250 ethnies aux cultures millénaires.</p>
+        <div class="why-feats">
+          <div class="wf"><div class="wf-icon"><i class="fas fa-mountain"></i></div><div class="wf-txt"><h4>Paysages Épiques</h4><p>Du volcan aux savanes sauvages</p></div></div>
+          <div class="wf"><div class="wf-icon"><i class="fas fa-masks-theater"></i></div><div class="wf-txt"><h4>Richesse Culturelle</h4><p>250+ ethnies et traditions</p></div></div>
+          <div class="wf"><div class="wf-icon"><i class="fas fa-paw"></i></div><div class="wf-txt"><h4>Faune Sauvage</h4><p>Gorilles, éléphants, lions…</p></div></div>
+          <div class="wf"><div class="wf-icon"><i class="fas fa-umbrella-beach"></i></div><div class="wf-txt"><h4>Plages Idylliques</h4><p>Côtes atlantiques préservées</p></div></div>
+        </div>
+        <a class="btn btn-g" onclick="nav('about')"><i class="fas fa-arrow-right"></i> Notre Histoire</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-sec">
+    <div class="sh rv">
+      <span class="stag" style="color:var(--aal)">Témoignages</span>
+      <h2 class="stitle" style="color:#fff">Ce que Disent nos <em>Voyageurs</em></h2>
+      <div class="sline"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="tc rv d1">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="tc-txt">"Une expérience absolument magique ! Les paysages de Kribi et l'ascension du Mont Cameroun m'ont marqué à vie. L'équipe Mboa Insider est exceptionnelle — professionnelle et passionnée."</p>
+        <div class="tc-auth"><div class="tc-av">MJ</div><div><span class="tc-name">Marie-Jeanne Dubois</span><span class="tc-org">🇫🇷 Paris, France</span></div></div>
+      </div>
+      <div class="tc rv d2">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="tc-txt">"Le safari à Waza était extraordinaire. Plus d'animaux en 2 jours qu'en 10 ans de voyages en Afrique ! Mboa Insider connaît son pays comme personne."</p>
+        <div class="tc-auth"><div class="tc-av">KO</div><div><span class="tc-name">Kwame Osei</span><span class="tc-org">🇬🇭 Accra, Ghana</span></div></div>
+      </div>
+      <div class="tc rv d3">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p class="tc-txt">"Les chutes d'Ekom Nkam sont parmi les plus belles que j'aie jamais vues. Le circuit culturel à Foumban était une révélation. Je reviendrai sans hésitation !"</p>
+        <div class="tc-auth"><div class="tc-av">AS</div><div><span class="tc-name">Ahmed Sow</span><span class="tc-org">🇸🇳 Dakar, Sénégal</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE STRIP -->
+  <section class="exp-strip">
+    <div class="exp-inner">
+      <div class="exp-txt rv-l">
+        <span class="stag" style="color:var(--aal)">L'Expérience Mboa Insider</span>
+        <h2>Voyagez en Toute <em style="color:var(--aal)">Sérénité</em></h2>
+        <p>De la planification à votre retour, nous prenons soin de chaque détail pour que votre voyage au Cameroun soit absolument parfait.</p>
+        <a class="btn btn-g" onclick="nav('booking')"><i class="fas fa-calendar-check"></i> Réserver Maintenant</a>
+      </div>
+      <div class="exp-list rv-r">
+        <div class="exp-item"><i class="fas fa-shield-alt"></i><span>Voyages sécurisés & assurés avec guides certifiés</span></div>
+        <div class="exp-item"><i class="fas fa-headset"></i><span>Support 24h/7j disponible pendant tout votre séjour</span></div>
+        <div class="exp-item"><i class="fas fa-dollar-sign"></i><span>Meilleur rapport qualité/prix garanti</span></div>
+        <div class="exp-item"><i class="fas fa-leaf"></i><span>Tourisme durable respectueux des communautés locales</span></div>
+        <div class="exp-item"><i class="fas fa-star"></i><span>Expériences exclusives hors des sentiers battus</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="nl-sec">
+    <div class="nl-inner rv">
+      <span class="stag">Newsletter</span>
+      <h2 class="stitle">Restez <em>Inspiré</em></h2>
+      <p class="sdesc">Recevez nos meilleures offres, conseils de voyage et découvertes exclusives du Cameroun directement dans votre boîte mail.</p>
+      <div class="nl-form" style="margin-top:28px">
+        <input type="email" placeholder="Votre adresse email…" id="nl-input">
+        <button onclick="nlSubmit(this)">S'abonner <i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /HOME -->
+
+<!-- ============================================================ DESTINATIONS -->
