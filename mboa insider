@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mboa Insider – Tourisme Authentique, Expériences Inoubliables</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--g:#1B4D35;--gd:#0D2B1B;--gl:#2A6B4A;--au:#C8922A;--aal:#E8B45A;--ad:#A07020;--w:#FFFFFF;--cr:#F8F5F0;--li:#F0EBE3;--gr:#8C8478;--dk:#1A1A1A;--sh:0 4px 30px rgba(0,0,0,.12);--shl:0 20px 60px rgba(0,0,0,.22);--tr:all .4s cubic-bezier(.4,0,.2,1);--r:12px;--rl:20px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Raleway',sans-serif;background:var(--w);color:var(--dk);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.15}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cr)}
+::-webkit-scrollbar-thumb{background:var(--au);border-radius:3px}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--gd);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .8s ease,visibility .8s ease}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{width:110px;animation:lpulse 1.6s ease infinite}
+.loader-bar{width:180px;height:2px;background:rgba(255,255,255,.15);border-radius:1px;margin-top:28px;overflow:hidden}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--au),var(--aal));animation:lfill 2s ease forwards}
+.loader-txt{color:var(--aal);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-top:14px;font-family:'Raleway',sans-serif}
+@keyframes lpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.75}}
+@keyframes lfill{from{width:0}to{width:100%}}
+
+/* NAVBAR */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;transition:var(--tr)}
+.nav.sc{background:rgba(13,43,27,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 5%;box-shadow:0 2px 40px rgba(0,0,0,.35)}
+.nav-logo{display:flex;align-items:center;cursor:pointer}
+.nav-logo img{height:54px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.3));transition:var(--tr)}
+.nav.sc .nav-logo img{height:44px}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{color:var(--w);font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:8px 16px;border-radius:50px;transition:var(--tr);position:relative}
+.nav-links a:hover,.nav-links a.act{background:rgba(200,146,42,.2);color:var(--aal)}
+.nav-cta{background:var(--au)!important;color:var(--w)!important;padding:10px 24px!important}
+.nav-cta:hover{background:var(--aal)!important;transform:translateY(-1px);box-shadow:0 4px 20px rgba(200,146,42,.45)!important}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;z-index:1001}
+.nav-ham span{display:block;width:24px;height:2px;background:var(--w);border-radius:1px;transition:var(--tr)}
+.nav-ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-ham.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav-ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* MOBILE MENU */
+.mob-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:998;opacity:0;visibility:hidden;transition:var(--tr)}
+.mob-ov.show{opacity:1;visibility:visible}
+.mob-menu{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--gd);z-index:999;padding:80px 28px 30px;transition:right .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;gap:4px}
+.mob-menu.open{right:0}
+.mob-menu a{display:block;color:rgba(255,255,255,.8);font-size:15px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:14px 16px;border-radius:10px;border-left:2px solid transparent;transition:var(--tr)}
+.mob-menu a:hover,.mob-menu a.act{background:rgba(200,146,42,.12);border-left-color:var(--au);color:var(--aal)}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block;animation:pgIn .5s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* REVEAL ANIMATIONS */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.rv-l{opacity:0;transform:translateX(-32px);transition:opacity .7s ease,transform .7s ease}
+.rv-r{opacity:0;transform:translateX(32px);transition:opacity .7s ease,transform .7s ease}
+.rv.in,.rv-l.in,.rv-r.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;border-radius:50px;font-family:'Raleway',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:var(--tr);border:2px solid transparent}
+.btn-g{background:var(--au);color:var(--w);border-color:var(--au)}
+.btn-g:hover{background:var(--aal);border-color:var(--aal);transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,146,42,.5)}
+.btn-o{background:transparent;color:var(--w);border-color:rgba(255,255,255,.6);backdrop-filter:blur(8px)}
+.btn-o:hover{background:rgba(255,255,255,.12);border-color:var(--w);transform:translateY(-2px)}
+.btn-dk{background:var(--g);color:var(--w);border-color:var(--g)}
+.btn-dk:hover{background:var(--gl);transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,77,53,.35)}
+
+/* SECTION HEADER */
+.sh{text-align:center;margin-bottom:56px}
+.stag{display:inline-block;color:var(--au);font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;margin-bottom:12px}
+.stitle{font-size:clamp(30px,4vw,52px);font-weight:700;color:var(--gd);margin-bottom:16px}
+.stitle em,.stitle span{color:var(--au);font-style:italic}
+.sline{width:56px;height:3px;background:linear-gradient(90deg,var(--au),var(--aal));margin:0 auto 18px;border-radius:2px}
+.sdesc{color:var(--gr);font-size:16px;max-width:580px;margin:0 auto;line-height:1.85}
+
+/* ==================== HOME ==================== */
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-bg{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;transform:scale(1.05)}
+.hero-slide.on{opacity:1;animation:kb 10s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1)}}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,43,27,.75) 0%,rgba(13,43,27,.42) 55%,rgba(200,146,42,.18) 100%)}
+.hero-cnt{position:relative;z-index:2;text-align:center;color:var(--w);max-width:920px;padding:0 20px;animation:hIn 1.1s ease .4s both}
+@keyframes hIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,146,42,.18);border:1px solid rgba(200,146,42,.4);color:var(--aal);padding:8px 22px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px;backdrop-filter:blur(10px)}
+.hero-title{font-size:clamp(42px,7.5vw,96px);font-weight:700;line-height:1.02;margin-bottom:22px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero-title em{color:var(--aal)}
+.hero-sub{font-size:clamp(13px,1.8vw,18px);font-weight:300;letter-spacing:3px;text-transform:uppercase;margin-bottom:40px;opacity:.9}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.65);font-size:10px;letter-spacing:2px;text-transform:uppercase;animation:hsc 2.2s ease infinite}
+.hero-scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,rgba(255,255,255,.7),transparent)}
+@keyframes hsc{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+.hero-dots{position:absolute;right:4%;bottom:50%;transform:translateY(50%);z-index:2;display:flex;flex-direction:column;gap:8px}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:var(--tr)}
+.hero-dot.on{background:var(--au);transform:scale(1.5)}
+
+/* STATS */
+.stats-sec{background:var(--gd);padding:56px 5%}
+.stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden}
+.stat-item{background:var(--gd);padding:40px 20px;text-align:center;position:relative;transition:var(--tr)}
+.stat-item:hover{background:rgba(200,146,42,.08)}
+.stat-item::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:36px;height:2px;background:var(--au);transition:width .4s ease;border-radius:1px}
+.stat-item:hover::after{width:72px}
+.stat-num{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,60px);font-weight:700;color:var(--au);line-height:1;margin-bottom:10px;justify-content:center;display:flex;align-items:baseline}
+.stat-lbl{color:rgba(255,255,255,.65);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+
+/* DESTINATIONS HOME */
+.dest-home{padding:100px 5%;background:var(--cr)}
+.dest-grid{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:22px}
+.dc{position:relative;border-radius:var(--rl);overflow:hidden;cursor:pointer}
+.dc.big{grid-row:span 2}
+.dc-img{width:100%;height:300px;object-fit:cover;transition:transform .65s cubic-bezier(.4,0,.2,1)}
+.dc.big .dc-img{height:100%}
+.dc:hover .dc-img{transform:scale(1.1)}
+.dc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,43,27,.92) 0%,rgba(13,43,27,.2) 60%,transparent 100%);transition:var(--tr)}
+.dc:hover .dc-ov{background:linear-gradient(to top,rgba(13,43,27,.97) 0%,rgba(13,43,27,.5) 70%,transparent 100%)}
+.dc-body{position:absolute;bottom:0;left:0;right:0;padding:26px 22px;color:var(--w)}
+.dc-tag{display:inline-block;background:var(--au);color:var(--w);padding:3px 12px;border-radius:50px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.dc-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+.dc.big .dc-name{font-size:28px}
+.dc-desc{font-size:13px;line-height:1.65;opacity:0;transform:translateY(10px);transition:var(--tr);max-height:60px;overflow:hidden}
+.dc:hover .dc-desc{opacity:.88;transform:translateY(0)}
+.dc-arrow{display:inline-flex;align-items:center;gap:6px;color:var(--aal);font-size:12px;font-weight:700;margin-top:10px;opacity:0;transform:translateY(8px);transition:var(--tr);transition-delay:.06s}
+.dc:hover .dc-arrow{opacity:1;transform:translateY(0)}
+
+/* WHY SECTION */
+.why-sec{padding:100px 5%;background:var(--w)}
+.why-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.why-img-wrap{position:relative}
+.why-img-main{width:100%;height:520px;object-fit:cover;border-radius:var(--rl);box-shadow:var(--shl)}
+.why-badge{position:absolute;bottom:-20px;right:-20px;background:var(--au);color:var(--w);padding:22px;border-radius:var(--r);text-align:center;box-shadow:var(--sh)}
+.why-badge strong{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;display:block;line-height:1}
+.why-badge span{font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.9;display:block;margin-top:4px}
+.why-cnt .stitle{text-align:left;font-size:clamp(28px,3.5vw,46px)}
+.why-cnt .sline{margin:0 0 22px}
+.why-cnt p{color:var(--gr);font-size:16px;line-height:1.85;margin-bottom:36px}
+.why-feats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:38px}
+.wf{display:flex;align-items:flex-start;gap:14px}
+.wf-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--g),var(--gl));display:flex;align-items:center;justify-content:center;color:var(--aal);font-size:18px;flex-shrink:0}
+.wf-txt h4{font-family:'Raleway',sans-serif;font-size:14px;font-weight:700;color:var(--gd);margin-bottom:3px}
+.wf-txt p{font-size:13px;color:var(--gr);line-height:1.5;margin:0}
+
+/* TESTIMONIALS */
+.testi-sec{padding:100px 5%;background:var(--gd);position:relative;overflow:hidden}
+.testi-sec::before{content:'"';position:absolute;top:-30px;left:3%;font-family:'Playfair Display',serif;font-size:420px;color:rgba(200,146,42,.07);line-height:1;pointer-events:none}
+.testi-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--rl);padding:30px;backdrop-filter:blur(10px);transition:var(--tr)}
+.tc:hover{background:rgba(255,255,255,.09);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.tc-stars{display:flex;gap:3px;color:var(--au);margin-bottom:14px;font-size:14px}
+.tc-txt{color:rgba(255,255,255,.82);font-size:14px;line-height:1.85;font-style:italic;margin-bottom:22px}
+.tc-auth{display:flex;align-items:center;gap:12px}
+.tc-av{width:46px;height:46px;border-radius:50%;background:var(--au);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--w);flex-shrink:0}
+.tc-name{font-size:14px;font-weight:700;color:var(--w);display:block}
+.tc-org{font-size:12px;color:rgba(255,255,255,.45);display:block;margin-top:2px}
+
+/* EXPERIENCE STRIP */
+.exp-strip{padding:80px 5%;background:linear-gradient(135deg,var(--g),var(--gd))}
+.exp-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.exp-txt h2{font-size:clamp(28px,3.5vw,44px);color:var(--w);margin-bottom:18px}
+.exp-txt p{color:rgba(255,255,255,.72);font-size:16px;line-height:1.85;margin-bottom:28px}
+.exp-list{display:flex;flex-direction:column;gap:16px}
+.exp-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:16px 20px;border-radius:var(--r);transition:var(--tr)}
+.exp-item:hover{background:rgba(200,146,42,.12);border-color:rgba(200,146,42,.3)}
+.exp-item i{color:var(--aal);font-size:20px;width:24px;text-align:center;flex-shrink:0}
+.exp-item span{color:rgba(255,255,255,.85);font-size:14px;font-weight:500}
+
+/* NEWSLETTER */
+.nl-sec{padding:80px 5%;background:var(--cr)}
+.nl-inner{max-width:580px;margin:0 auto;text-align:center}
+.nl-inner h2{font-size:clamp(28px,3vw,40px);color:var(--gd);margin-bottom:10px}
+.nl-inner p{color:var(--gr);font-size:16px;margin-bottom:30px}
+.nl-form{display:flex;background:var(--w);border:2px solid var(--li);border-radius:50px;padding:6px 6px 6px 22px;box-shadow:var(--sh);overflow:hidden}
+.nl-form input{flex:1;border:none;outline:none;background:transparent;font-family:'Raleway',sans-serif;font-size:15px;color:var(--dk);min-width:0}
+.nl-form input::placeholder{color:var(--gr)}
+.nl-form button{background:var(--au);color:var(--w);border:none;padding:12px 28px;border-radius:50px;font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:var(--tr);white-space:nowrap;text-transform:uppercase}
+.nl-form button:hover{background:var(--aal)}
+
+/* ==================== PAGE HERO ==================== */
+.phero{height:58vh;min-height:400px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:0}
+.phero-bg{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 12s ease-in-out infinite alternate}
+.phero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,43,27,.65),rgba(13,43,27,.78))}
+.phero-cnt{position:relative;z-index:2;text-align:center;color:var(--w);padding:80px 20px 0}
+.phero-cnt h1{font-size:clamp(38px,6vw,74px);margin-bottom:12px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.phero-cnt h1 em{color:var(--aal)}
+.phero-cnt p{font-family:'Raleway',sans-serif;font-size:17px;opacity:.88;letter-spacing:.5px}
+.bc{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-family:'Raleway',sans-serif;font-size:13px;color:rgba(255,255,255,.55)}
+.bc span{color:var(--aal)}
+
+/* ==================== DESTINATIONS PAGE ==================== */
+.dest-page{padding:80px 5%;background:var(--cr)}
+.filter-wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:56px}
+.fb{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:50px;font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:var(--tr);border:2px solid var(--li);background:var(--w);color:var(--gr);letter-spacing:.5px}
+.fb:hover,.fb.on{background:var(--g);color:var(--w);border-color:var(--g);box-shadow:0 4px 20px rgba(27,77,53,.28)}
+.dfull-grid{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.dfc{background:var(--w);border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh);transition:var(--tr)}
+.dfc:hover{transform:translateY(-8px);box-shadow:var(--shl)}
+.dfc-img-w{position:relative;height:235px;overflow:hidden}
+.dfc-img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.dfc:hover .dfc-img{transform:scale(1.08)}
+.dfc-cat{position:absolute;top:14px;left:14px;background:var(--au);color:var(--w);padding:4px 13px;border-radius:50px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.dfc-body{padding:22px}
+.dfc-name{font-family:'Playfair Display',serif;font-size:21px;color:var(--gd);margin-bottom:7px}
+.dfc-desc{color:var(--gr);font-size:13px;line-height:1.7;margin-bottom:14px}
+.dfc-meta{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--li);padding-top:14px}
+.dfc-rating{display:flex;align-items:center;gap:3px;color:var(--au);font-size:13px}
+.dfc-rating span{color:var(--gr);font-size:12px;margin-left:4px}
+.dfc-btn{background:var(--g);color:var(--w);padding:8px 20px;border-radius:50px;font-family:'Raleway',sans-serif;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:var(--tr);text-transform:uppercase;letter-spacing:.5px}
+.dfc-btn:hover{background:var(--gl)}
+
+/* ==================== BOOKING ==================== */
+.book-page{padding:80px 5%;background:var(--cr);min-height:80vh}
+.book-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:3fr 1.2fr;gap:36px;align-items:start}
+.book-card{background:var(--w);border-radius:var(--rl);padding:40px;box-shadow:var(--sh)}
+.bsteps{display:flex;gap:0;margin-bottom:40px;position:relative}
+.bsteps::before{content:'';position:absolute;top:19px;left:0;right:0;height:2px;background:var(--li);z-index:0}
+.bstep{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:1}
+.bsnum{width:38px;height:38px;border-radius:50%;background:var(--li);color:var(--gr);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;transition:var(--tr)}
+.bstep.act .bsnum{background:var(--au);color:var(--w);box-shadow:0 4px 16px rgba(200,146,42,.4)}
+.bstep.done .bsnum{background:var(--g);color:var(--w)}
+.bslbl{font-size:11px;font-weight:700;color:var(--gr);letter-spacing:1px;text-transform:uppercase;text-align:center}
+.bstep.act .bslbl{color:var(--au)}
+.bpanel{display:none}
+.bpanel.on{display:block;animation:pgIn .3s ease}
+.ftitle{font-family:'Playfair Display',serif;font-size:24px;color:var(--gd);margin-bottom:6px}
+.fsub{color:var(--gr);font-size:14px;margin-bottom:28px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fg label{font-size:12px;font-weight:700;color:var(--gd);letter-spacing:.8px;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{padding:12px 16px;border:2px solid var(--li);border-radius:var(--r);font-family:'Raleway',sans-serif;font-size:14px;color:var(--dk);background:var(--w);transition:var(--tr);outline:none;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--au);box-shadow:0 0 0 4px rgba(200,146,42,.1)}
+.fg textarea{height:90px;resize:vertical}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.pkg{border:2px solid var(--li);border-radius:var(--r);padding:20px 16px;cursor:pointer;transition:var(--tr);text-align:center;position:relative;background:var(--cr)}
+.pkg:hover,.pkg.sel{border-color:var(--au);background:rgba(200,146,42,.05)}
+.pkg.sel::after{content:'✓';position:absolute;top:8px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--au);color:var(--w);font-size:11px;display:flex;align-items:center;justify-content:center}
+.pkg-ico{font-size:30px;margin-bottom:8px}
+.pkg-name{font-family:'Playfair Display',serif;font-size:15px;color:var(--gd);margin-bottom:4px}
+.pkg-price{color:var(--au);font-size:13px;font-weight:700}
+.bnav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:22px;border-top:1px solid var(--li)}
+.bbn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:var(--tr);border:2px solid transparent;letter-spacing:.5px;text-transform:uppercase}
+.bbn-nx{background:var(--au);color:var(--w)}
+.bbn-nx:hover{background:var(--aal);transform:translateX(3px)}
+.bbn-pv{background:transparent;color:var(--gd);border-color:var(--li)}
+.bbn-pv:hover{border-color:var(--g);color:var(--g)}
+.book-sum{background:var(--w);border-radius:var(--rl);padding:30px;box-shadow:var(--sh);position:sticky;top:100px}
+.sum-ttl{font-family:'Playfair Display',serif;font-size:19px;color:var(--gd);margin-bottom:22px;padding-bottom:16px;border-bottom:2px solid var(--li)}
+.sum-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--li)}
+.sum-row:last-of-type{border-bottom:none}
+.sum-lbl{font-size:13px;color:var(--gr)}
+.sum-val{font-size:13px;font-weight:700;color:var(--dk)}
+.sum-total{background:var(--cr);border-radius:var(--r);padding:16px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.sum-tl{font-family:'Playfair Display',serif;font-size:15px;color:var(--gd)}
+.sum-tp{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--au)}
+.sum-note{margin-top:18px;padding:14px;background:rgba(27,77,53,.06);border-radius:var(--r);border-left:3px solid var(--g)}
+.sum-note p{font-size:13px;color:var(--gd);font-weight:600;margin-bottom:3px}
+.sum-note span{font-size:12px;color:var(--gr)}
+/* Confirmation */
+.conf-ico{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gl));display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--aal);margin:0 auto 22px}
+.conf-ref{background:var(--cr);border-radius:var(--r);padding:18px;margin-bottom:28px;text-align:center}
+.conf-ref p{color:var(--gd);font-weight:700;font-size:15px;margin-bottom:6px}
+.conf-ref span{color:var(--gr);font-size:13px}
+
+/* ==================== ABOUT ==================== */
+.about-page{padding:80px 5%}
+.about-intro{max-width:1200px;margin:0 auto 80px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-txt .stitle{text-align:left;font-size:clamp(28px,3.5vw,46px)}
+.about-txt .sline{margin:0 0 22px}
+.about-txt p{color:var(--gr);font-size:16px;line-height:1.88;margin-bottom:18px}
+.about-img-w{border-radius:var(--rl);overflow:hidden;box-shadow:var(--shl)}
+.about-img-w img{width:100%;height:500px;object-fit:cover}
+.vals-sec{max-width:1200px;margin:0 auto 80px}
+.vals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.vc{background:var(--cr);border-radius:var(--rl);padding:34px 26px;text-align:center;transition:var(--tr);border:2px solid transparent}
+.vc:hover{background:var(--w);border-color:var(--au);transform:translateY(-6px);box-shadow:var(--sh)}
+.vc-ico{width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,var(--g),var(--gl));display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--aal);margin:0 auto 18px}
+.vc-t{font-family:'Playfair Display',serif;font-size:21px;color:var(--gd);margin-bottom:10px}
+.vc-d{color:var(--gr);font-size:14px;line-height:1.7}
+.team-sec{max-width:1200px;margin:0 auto;padding-bottom:80px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+.tmc{background:var(--w);border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh);transition:var(--tr);text-align:center}
+.tmc:hover{transform:translateY(-8px);box-shadow:var(--shl)}
+.tmc-img{width:100%;height:230px;object-fit:cover;object-position:top}
+.tmc-body{padding:20px}
+.tmc-name{font-family:'Playfair Display',serif;font-size:18px;color:var(--gd);margin-bottom:3px}
+.tmc-role{font-size:12px;font-weight:700;color:var(--au);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px}
+.tmc-soc{display:flex;justify-content:center;gap:8px}
+.tmc-soc a{width:30px;height:30px;border-radius:50%;background:var(--li);display:flex;align-items:center;justify-content:center;color:var(--g);font-size:12px;transition:var(--tr)}
+.tmc-soc a:hover{background:var(--au);color:var(--w)}
+
+/* ==================== CONTACT ==================== */
+.cont-page{padding:80px 5%;background:var(--cr)}
+.cont-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:60px}
+.cont-info .stitle{text-align:left;font-size:clamp(28px,3.5vw,44px)}
+.cont-info .sline{margin:0 0 22px}
+.cont-info>p{color:var(--gr);font-size:16px;line-height:1.85;margin-bottom:34px}
+.cont-items{display:flex;flex-direction:column;gap:18px;margin-bottom:32px}
+.ci{display:flex;align-items:center;gap:16px}
+.ci-ico{width:46px;height:46px;border-radius:12px;background:var(--g);display:flex;align-items:center;justify-content:center;color:var(--aal);font-size:17px;flex-shrink:0}
+.ci-txt strong{display:block;font-size:13px;font-weight:700;color:var(--gd);margin-bottom:2px}
+.ci-txt span{font-size:14px;color:var(--gr)}
+.soc-row{display:flex;gap:10px}
+.soc-btn{width:42px;height:42px;border-radius:10px;background:var(--g);display:flex;align-items:center;justify-content:center;color:var(--w);font-size:17px;transition:var(--tr)}
+.soc-btn:hover{background:var(--au);transform:translateY(-3px);box-shadow:0 6px 18px rgba(200,146,42,.4)}
+.cont-form-card{background:var(--w);border-radius:var(--rl);padding:40px;box-shadow:var(--sh)}
+.cont-form-card h3{font-size:26px;color:var(--gd);margin-bottom:24px}
+.btn-sub{width:100%;padding:15px;background:var(--au);color:var(--w);border:none;border-radius:var(--r);font-family:'Raleway',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:var(--tr);margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-sub:hover{background:var(--aal);transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,146,42,.4)}
+.btn-sub:disabled{opacity:.7;cursor:wait}
+.ok-msg{display:none;background:rgba(27,77,53,.08);border:1px solid var(--g);border-radius:var(--r);padding:16px;text-align:center;color:var(--g);font-size:14px;font-weight:600;margin-top:14px}
+.map-w{max-width:1200px;margin:0 auto;height:380px;border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh)}
+.map-w iframe{width:100%;height:100%;border:0}
+
+/* ==================== FOOTER ==================== */
+footer{background:var(--gd);color:var(--w);padding:80px 5% 0}
+.ft-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.09)}
+.ft-brand img{height:68px;margin-bottom:18px;filter:brightness(1.15)}
+.ft-brand p{color:rgba(255,255,255,.55);font-size:14px;line-height:1.8;margin-bottom:22px;max-width:260px}
+.ft-soc{display:flex;gap:9px}
+.ft-soc a{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:14px;transition:var(--tr)}
+.ft-soc a:hover{background:var(--au);color:var(--w);transform:translateY(-2px)}
+.ft-col h4{font-family:'Playfair Display',serif;font-size:17px;color:var(--w);margin-bottom:20px;position:relative;padding-bottom:12px}
+.ft-col h4::after{content:'';position:absolute;bottom:0;left:0;width:28px;height:2px;background:var(--au)}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ft-links a{color:rgba(255,255,255,.55);font-size:13px;transition:var(--tr);display:flex;align-items:center;gap:7px}
+.ft-links a:hover{color:var(--aal);padding-left:4px}
+.ft-links a::before{content:'›';color:var(--au);font-size:14px}
+.ft-links li.nlink{color:rgba(255,255,255,.55);font-size:13px;display:flex;align-items:flex-start;gap:7px}
+.ft-links li.nlink i{color:var(--au);margin-top:2px;flex-shrink:0}
+.ft-btm{max-width:1200px;margin:0 auto;padding:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ft-btm p{color:rgba(255,255,255,.38);font-size:13px}
+.ft-btm span{color:var(--au)}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:1200px){
+  .dest-grid{grid-template-columns:1fr 1fr}
+  .dc.big{grid-row:auto}
+  .dc.big .dc-img{height:300px}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .dfull-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:992px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr;gap:40px}
+  .why-img-wrap{max-width:500px;margin:0 auto}
+  .testi-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .exp-inner{grid-template-columns:1fr;gap:40px}
+  .about-intro{grid-template-columns:1fr;gap:40px}
+  .vals-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .cont-grid{grid-template-columns:1fr}
+  .book-grid{grid-template-columns:1fr}
+  .pkg-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-ham{display:flex}
+  .dest-grid{grid-template-columns:1fr}
+  .dfull-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .vals-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .frow{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .ft-btm{flex-direction:column;text-align:center}
+  .nl-form{flex-direction:column;border-radius:var(--r);padding:16px;gap:10px}
+  .nl-form button{border-radius:var(--r);padding:13px}
+  .hero-btns{flex-direction:column;align-items:center}
+  .why-badge{bottom:-10px;right:-5px}
+  .bsteps{gap:0}
+  .bslbl{font-size:10px}
+  .pkg-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .phero{height:50vh}
+  .hero-dots{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <img class="loader-logo" src="data:image/jpeg;base64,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" alt="Mboa Insider">
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <p class="loader-txt">Chargement en cours…</p>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="navbar">
+  <div class="nav-logo" onclick="nav('home')">
+    <img src="data:image/jpeg;base64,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" alt="Mboa Insider">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="nav('home');return false" data-p="home" class="act">Accueil</a></li>
+    <li><a href="#" onclick="nav('destinations');return false" data-p="destinations">Destinations</a></li>
+    <li><a href="#" onclick="nav('booking');return false" data-p="booking">Réservation</a></li>
+    <li><a href="#" onclick="nav('about');return false" data-p="about">À Propos</a></li>
+    <li><a href="#" onclick="nav('contact');return false" data-p="contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="nav-ham" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-ov" id="mob-ov" onclick="toggleMenu()"></div>
+<div class="mob-menu" id="mob-menu">
+  <a href="#" onclick="nav('home');toggleMenu();return false" data-p="home">🏠 Accueil</a>
+  <a href="#" onclick="nav('destinations');toggleMenu();return false" data-p="destinations">🗺 Destinations</a>
+  <a href="#" onclick="nav('booking');toggleMenu();return false" data-p="booking">📅 Réservation</a>
+  <a href="#" onclick="nav('about');toggleMenu();return false" data-p="about">ℹ️ À Propos</a>
+  <a href="#" onclick="nav('contact');toggleMenu();return false" data-p="contact">📞 Contact</a>
+</div>
+
+<!-- ============================================================ HOME -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-slide on" style="background-image:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1920&q=80')"></div>
+    </div>
+    <div class="hero-ov"></div>
+    <div class="hero-cnt">
+      <div class="hero-badge"><i class="fas fa-gem"></i>&nbsp; Découverte du Cameroun</div>
+      <h1 class="hero-title">Découvrez l'<em>Âme</em><br>du Cameroun</h1>
+      <p class="hero-sub">Tourisme Authentique &nbsp;·&nbsp; Expériences Inoubliables</p>
+      <div class="hero-btns">
+        <a class="btn btn-g" onclick="nav('destinations')"><i class="fas fa-compass"></i> Explorer les Destinations</a>
+        <a class="btn btn-o" onclick="nav('booking')"><i class="fas fa-calendar-alt"></i> Réserver un Voyage</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>Défiler</span><div class="hero-scroll-line"></div></div>
+    <div class="hero-dots">
+      <div class="hero-dot on" onclick="goSlide(0)"></div>
+      <div class="hero-dot" onclick="goSlide(1)"></div>
+      <div class="hero-dot" onclick="goSlide(2)"></div>
+      <div class="hero-dot" onclick="goSlide(3)"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-sec">
+    <div class="stats-grid">
+      <div class="stat-item rv"><div class="stat-num" data-t="250" data-s="+">0</div><div class="stat-lbl">Destinations Uniques</div></div>
+      <div class="stat-item rv d1"><div class="stat-num" data-t="5000" data-s="+">0</div><div class="stat-lbl">Voyageurs Satisfaits</div></div>
+      <div class="stat-item rv d2"><div class="stat-num" data-t="8" data-s=" Ans">0</div><div class="stat-lbl">D'Expertise</div></div>
+      <div class="stat-item rv d3"><div class="stat-num" data-t="98" data-s="%">0</div><div class="stat-lbl">Satisfaction Client</div></div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS SHOWCASE -->
+  <section class="dest-home">
+    <div class="sh rv">
+      <span class="stag">Nos Destinations Phares</span>
+      <h2 class="stitle">Explorez le <em>Cameroun</em></h2>
+      <div class="sline"></div>
+      <p class="sdesc">Du Mont Cameroun aux plages de Kribi, découvrez la diversité exceptionnelle de ce joyau d'Afrique Centrale surnommé l'Afrique en miniature.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dc big rv d1" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Mont Cameroun">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Montagne</span>
+          <h3 class="dc-name">Mont Cameroun</h3>
+          <p class="dc-desc">Le sommet le plus haut d'Afrique de l'Ouest (4 095m), un volcan actif avec des paysages lunaires au sommet et une vue imprenable sur le Golfe de Guinée.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="dc rv d2" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Kribi">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Plage</span>
+          <h3 class="dc-name">Kribi</h3>
+          <p class="dc-desc">Plages de sable blanc, eaux cristallines et chutes de la Lobé se jetant directement dans l'océan Atlantique.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="dc rv d3" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" alt="Waza">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Safari</span>
+          <h3 class="dc-name">Parc de Waza</h3>
+          <p class="dc-desc">Éléphants, lions et girafes dans l'un des parcs safari les plus spectaculaires d'Afrique Centrale.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="dc rv d2" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80" alt="Ekom Nkam">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Nature</span>
+          <h3 class="dc-name">Chutes d'Ekom Nkam</h3>
+          <p class="dc-desc">80m de chutes spectaculaires rendues célèbres par le film Tarzan, au cœur d'une forêt tropicale vierge.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="dc rv d3" onclick="nav('destinations')">
+        <img class="dc-img" src="https://images.unsplash.com/photo-1578926288207-a90a5366759d?auto=format&fit=crop&w=800&q=80" alt="Foumban">
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag">Culture</span>
+          <h3 class="dc-name">Foumban</h3>
+          <p class="dc-desc">La capitale artistique du Cameroun avec son palais royal Bamoun, ses musées et ses artisans de renom.</p>
+          <a class="dc-arrow">Explorer <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:50px" class="rv">
+      <a class="btn btn-dk" onclick="nav('destinations')"><i class="fas fa-map-marked-alt"></i> Voir toutes les destinations</a>
+    </div>
+  </section>
+
+  <!-- WHY CAMEROON -->
+  <section class="why-sec">
+    <div class="why-grid">
+      <div class="why-img-wrap rv-l">
+        <img class="why-img-main" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Limbe">
+        <div class="why-badge"><strong>10+</strong><span>Écosystèmes</span></div>
+      </div>
+      <div class="why-cnt rv-r">
+        <span class="stag">Pourquoi Choisir</span>
+        <h2 class="stitle">L'Afrique en <em>Miniature</em></h2>
+        <div class="sline"></div>
+        <p>Le Cameroun concentre en un seul pays une diversité extraordinaire : forêts tropicales, volcans actifs, savanes, déserts, plages atlantiques et plus de 250 ethnies aux cultures millénaires.</p>
+        <div class="why-feats">
+          <div class="wf"><div class="wf-icon"><i class="fas fa-mountain"></i></div><div class="wf-txt"><h4>Paysages Épiques</h4><p>Du volcan aux savanes sauvages</p></div></div>
+          <div class="wf"><div class="wf-icon"><i class="fas fa-masks-theater"></i></div><div class="wf-txt"><h4>Richesse Culturelle</h4><p>250+ ethnies et traditions</p></div></div>
+          <div class="wf"><div class="wf-icon"><i class="fas fa-paw"></i></div><div class="wf-txt"><h4>Faune Sauvage</h4><p>Gorilles, éléphants, lions…</p></div></div>
+          <div class="wf"><div class="wf-icon"><i class="fas fa-umbrella-beach"></i></div><div class="wf-txt"><h4>Plages Idylliques</h4><p>Côtes atlantiques préservées</p></div></div>
+        </div>
+        <a class="btn btn-g" onclick="nav('about')"><i class="fas fa-arrow-right"></i> Notre Histoire</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-sec">
+    <div class="sh rv">
+      <span class="stag" style="color:var(--aal)">Témoignages</span>
+      <h2 class="stitle" style="color:#fff">Ce que Disent nos <em>Voyageurs</em></h2>
+      <div class="sline"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="tc rv d1">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="tc-txt">"Une expérience absolument magique ! Les paysages de Kribi et l'ascension du Mont Cameroun m'ont marqué à vie. L'équipe Mboa Insider est exceptionnelle — professionnelle et passionnée."</p>
+        <div class="tc-auth"><div class="tc-av">MJ</div><div><span class="tc-name">Marie-Jeanne Dubois</span><span class="tc-org">🇫🇷 Paris, France</span></div></div>
+      </div>
+      <div class="tc rv d2">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="tc-txt">"Le safari à Waza était extraordinaire. Plus d'animaux en 2 jours qu'en 10 ans de voyages en Afrique ! Mboa Insider connaît son pays comme personne."</p>
+        <div class="tc-auth"><div class="tc-av">KO</div><div><span class="tc-name">Kwame Osei</span><span class="tc-org">🇬🇭 Accra, Ghana</span></div></div>
+      </div>
+      <div class="tc rv d3">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p class="tc-txt">"Les chutes d'Ekom Nkam sont parmi les plus belles que j'aie jamais vues. Le circuit culturel à Foumban était une révélation. Je reviendrai sans hésitation !"</p>
+        <div class="tc-auth"><div class="tc-av">AS</div><div><span class="tc-name">Ahmed Sow</span><span class="tc-org">🇸🇳 Dakar, Sénégal</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE STRIP -->
+  <section class="exp-strip">
+    <div class="exp-inner">
+      <div class="exp-txt rv-l">
+        <span class="stag" style="color:var(--aal)">L'Expérience Mboa Insider</span>
+        <h2>Voyagez en Toute <em style="color:var(--aal)">Sérénité</em></h2>
+        <p>De la planification à votre retour, nous prenons soin de chaque détail pour que votre voyage au Cameroun soit absolument parfait.</p>
+        <a class="btn btn-g" onclick="nav('booking')"><i class="fas fa-calendar-check"></i> Réserver Maintenant</a>
+      </div>
+      <div class="exp-list rv-r">
+        <div class="exp-item"><i class="fas fa-shield-alt"></i><span>Voyages sécurisés & assurés avec guides certifiés</span></div>
+        <div class="exp-item"><i class="fas fa-headset"></i><span>Support 24h/7j disponible pendant tout votre séjour</span></div>
+        <div class="exp-item"><i class="fas fa-dollar-sign"></i><span>Meilleur rapport qualité/prix garanti</span></div>
+        <div class="exp-item"><i class="fas fa-leaf"></i><span>Tourisme durable respectueux des communautés locales</span></div>
+        <div class="exp-item"><i class="fas fa-star"></i><span>Expériences exclusives hors des sentiers battus</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="nl-sec">
+    <div class="nl-inner rv">
+      <span class="stag">Newsletter</span>
+      <h2 class="stitle">Restez <em>Inspiré</em></h2>
+      <p class="sdesc">Recevez nos meilleures offres, conseils de voyage et découvertes exclusives du Cameroun directement dans votre boîte mail.</p>
+      <div class="nl-form" style="margin-top:28px">
+        <input type="email" placeholder="Votre adresse email…" id="nl-input">
+        <button onclick="nlSubmit(this)">S'abonner <i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /HOME -->
+
+<!-- ============================================================ DESTINATIONS -->
+<div id="page-destinations" class="page">
+  <div class="phero">
+    <div class="phero-bg" style="background-image:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1920&q=80')"></div>
+    <div class="phero-ov"></div>
+    <div class="phero-cnt">
+      <span class="stag" style="color:var(--aal)">Explorez</span>
+      <h1>Nos <em>Destinations</em></h1>
+      <p>Découvrez les merveilles naturelles et culturelles du Cameroun</p>
+      <div class="bc"><span onclick="nav('home')" style="cursor:pointer;color:rgba(255,255,255,.55)">Accueil</span> <i class="fas fa-chevron-right" style="font-size:10px"></i> <span>Destinations</span></div>
+    </div>
+  </div>
+  <div class="dest-page">
+    <div class="filter-wrap">
+      <button class="fb on" onclick="filt('all',this)"><i class="fas fa-globe"></i> Toutes</button>
+      <button class="fb" onclick="filt('plage',this)"><i class="fas fa-umbrella-beach"></i> Plages</button>
+      <button class="fb" onclick="filt('nature',this)"><i class="fas fa-leaf"></i> Nature</button>
+      <button class="fb" onclick="filt('montagne',this)"><i class="fas fa-mountain"></i> Montagnes</button>
+      <button class="fb" onclick="filt('culture',this)"><i class="fas fa-masks-theater"></i> Culture</button>
+      <button class="fb" onclick="filt('ville',this)"><i class="fas fa-city"></i> Villes</button>
+      <button class="fb" onclick="filt('safari',this)"><i class="fas fa-paw"></i> Safari</button>
+    </div>
+    <div class="dfull-grid" id="dfull-grid">
+
+      <div class="dfc" data-c="montagne"><div class="dfc-img-w"><img class="dfc-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Mont Cameroun"><span class="dfc-cat">Montagne</span></div><div class="dfc-body"><h3 class="dfc-name">Mont Cameroun</h3><p class="dfc-desc">Le "Chariot des Dieux" à 4 095m est un volcan actif offrant un trek inoubliable avec des paysages lunaires et une vue panoramique sur le Golfe de Guinée.</p><div class="dfc-meta"><div class="dfc-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.9 (312)</span></div><button class="dfc-btn" onclick="nav('booking')">Réserver</button></div></div></div>
+
+      <div class="dfc" data-c="plage"><div class="dfc-img-w"><img class="dfc-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Kribi"><span class="dfc-cat">Plage</span></div><div class="dfc-body"><h3 class="dfc-name">Kribi</h3><p class="dfc-desc">Perle de l'Atlantique, Kribi séduit avec ses plages de sable fin, ses lagunes turquoise et les célèbres Chutes de la Lobé se jetant directement dans l'Atlantique.</p><div class="dfc-meta"><div class="dfc-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.8 (284)</span></div><button class="dfc-btn" onclick="nav('booking')">Réserver</button></div></div></div>
+
+      <div class="dfc" data-c="plage"><div class="dfc-img-w"><img class="dfc-img" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Limbe"><span class="dfc-cat">Plage</span></div><div class="dfc-body"><h3 class="dfc-name">Limbe</h3><p class="dfc-desc">Ville volcanique unique avec ses plages de sable noir, son zoo botanique de renommée mondiale et ses criques secrètes nichées au pied du Mont Cameroun.</p><div class="dfc-meta"><div class="dfc-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>4.7 (198)</span></div><button class="dfc-btn" onclick="nav('booking')">Réserver</button></div></div></div>
+
+      <div class="dfc" data-c="safari"><div class="dfc-img-w"><img class="dfc-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" alt="Waza"><span class="dfc-cat">Safari</span></div><div class="dfc-body"><h3 class="dfc-name">Parc National de Waza</h3><p class="dfc-desc">170 000 hectares de savane abritant éléphants, lions, guépards, girafes et plus de 300 espèces d'oiseaux. Un des meilleurs safaris d'Afrique Centrale.</p><div class="dfc-meta"><div class="dfc-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.9 (421)</span></div><button class="dfc-btn" onclick="nav('booking')">Réserver</button></div></div></div>
+
+      <div class="dfc" data-c="nature"><div class="dfc-img-w"><img class="dfc-img" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80" alt="Ekom Nkam"><span class="dfc-cat">Nature</span></div><div class="dfc-body"><h3 class="dfc-name">Chutes d'Ekom Nkam</h3><p class="dfc-desc">Rendues célèbres par le tournage de Tarzan, ces chutes spectaculaires de 80m plongent dans un canyon de forêt tropicale d'une beauté absolument saisissante.</p><div class="dfc-meta"><div class="dfc-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.8 (267)</span></div><button class="dfc-btn" onclick="nav('booking')">Réserver</button></div></div></div>
+
+      <div class="dfc" data-c="culture"><div class="dfc-img-w"><img class="dfc-img" src="https://images.unsplash.com/photo-1578926288207-a90a5366759d?auto=format&fit=crop&w=800&q=80" alt="Foumban"><span class="dfc-cat">Culture</span></div><div class="dfc-body"><h3 class="dfc-name">Foumban</h3><p class="dfc-desc">Capitale royale Bamoun et capitale artistique du Cameroun, avec son palais centenaire, son musée royal exceptionnel et ses artisans de réputation internationale.</p><div class="dfc-meta"><div class="dfc-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>4.7 (189)</span></div><button class="dfc-btn" onclick="nav('booking')">Réserver</button></div></div></div>
+
+      <div class="dfc" data-c="ville"><div class="dfc-img-w"><img class="dfc-img" src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=800&q=80" alt="Douala"><span class="dfc-cat">Ville</span></div><div class="dfc-body"><h3 class="dfc-name">Douala</h3><p class="dfc-desc">Capitale économique trépidante : gastronomie de rue légendaire, marchés colorés de New Bell, et une vie nocturne parmi les plus animées d'Afrique Centrale.</p><div class="dfc-meta"><div class="dfc-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.4 (356)</span></div><button class="dfc-btn" onclick="nav('booking')">Réserver</button></div></div></div>
+
+      <div class="dfc" data-c="ville"><div class="dfc-img-w"><img class="dfc-img" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=80" alt="Yaoundé"><span class="dfc-cat">Ville</span></div><div class="dfc-body"><h3 class="dfc-name">Yaoundé</h3><p class="dfc-desc">La capitale politique aux sept collines avec ses musées nationaux, ses grandes institutions et les sites naturels des environs comme le Lac Municipal.</p><div class="dfc-meta"><div class="dfc-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.3 (278)</span></div><button class="dfc-btn" onclick="nav('booking')">Réserver</button></div></div></div>
+
+      <div class="dfc" data-c="nature"><div class="dfc-img-w"><img class="dfc-img" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80" alt="Réserve de Dja"><span class="dfc-cat">Nature</span></div><div class="dfc-body"><h3 class="dfc-name">Réserve de Dja</h3><p class="dfc-desc">Patrimoine UNESCO : 526 000 ha de forêt vierge, dernier refuge des gorilles des plaines occidentales et des chimpanzés dans leur habitat naturel préservé.</p><div class="dfc-meta"><div class="dfc-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.9 (143)</span></div><button class="dfc-btn" onclick="nav('booking')">Réserver</button></div></div></div>
+
+    </div>
+  </div>
+</div><!-- /DESTINATIONS -->
+
+<!-- ============================================================ BOOKING -->
+<div id="page-booking" class="page">
+  <div class="phero">
+    <div class="phero-bg" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80')"></div>
+    <div class="phero-ov"></div>
+    <div class="phero-cnt">
+      <span class="stag" style="color:var(--aal)">Planifiez</span>
+      <h1>Votre <em>Voyage</em></h1>
+      <p>Réservez votre expérience camerounaise en quelques étapes simples</p>
+      <div class="bc"><span onclick="nav('home')" style="cursor:pointer;color:rgba(255,255,255,.55)">Accueil</span> <i class="fas fa-chevron-right" style="font-size:10px"></i> <span>Réservation</span></div>
+    </div>
+  </div>
+  <div class="book-page">
+    <div class="book-grid">
+      <div class="book-card">
+        <div class="bsteps">
+          <div class="bstep act" id="bs1"><div class="bsnum">1</div><div class="bslbl">Formule</div></div>
+          <div class="bstep" id="bs2"><div class="bsnum">2</div><div class="bslbl">Infos</div></div>
+          <div class="bstep" id="bs3"><div class="bsnum">3</div><div class="bslbl">Services</div></div>
+          <div class="bstep" id="bs4"><div class="bsnum">4</div><div class="bslbl">Confirmation</div></div>
+        </div>
+
+        <!-- PANEL 1 -->
+        <div class="bpanel on" id="bp1">
+          <h3 class="ftitle">Choisissez votre Formule</h3>
+          <p class="fsub">Sélectionnez la formule qui correspond à vos envies et à votre budget</p>
+          <div class="pkg-grid">
+            <div class="pkg sel" onclick="selPkg(this,'Découverte','850')"><div class="pkg-ico">🌿</div><div class="pkg-name">Découverte</div><div class="pkg-price">dès 850 €</div></div>
+            <div class="pkg" onclick="selPkg(this,'Safari Premium','1 450')"><div class="pkg-ico">🦁</div><div class="pkg-name">Safari Premium</div><div class="pkg-price">dès 1 450 €</div></div>
+            <div class="pkg" onclick="selPkg(this,'Grand Tour Luxe','2 200')"><div class="pkg-ico">👑</div><div class="pkg-name">Grand Tour Luxe</div><div class="pkg-price">dès 2 200 €</div></div>
+          </div>
+          <div class="fg"><label>Destination Souhaitée</label>
+            <select id="b-dest">
+              <option value="">— Toutes destinations —</option>
+              <option>Mont Cameroun</option><option>Kribi – Plages &amp; Chutes de la Lobé</option><option>Limbe – Plages Volcaniques</option><option>Parc National de Waza – Safari</option><option>Chutes d'Ekom Nkam</option><option>Foumban – Ville Royale</option><option>Douala – Capitale Économique</option><option>Yaoundé – Capitale Politique</option><option>Réserve de Dja – UNESCO</option><option>Circuit Complet Cameroun</option>
+            </select>
+          </div>
+          <div class="bnav"><span></span><button class="bbn bbn-nx" onclick="nxtStep(1)">Suivant <i class="fas fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- PANEL 2 -->
+        <div class="bpanel" id="bp2">
+          <h3 class="ftitle">Vos Informations</h3>
+          <p class="fsub">Renseignez vos coordonnées et les détails du séjour</p>
+          <div class="frow"><div class="fg"><label>Prénom</label><input type="text" id="b-fn" placeholder="Jean"></div><div class="fg"><label>Nom</label><input type="text" id="b-ln" placeholder="Dupont"></div></div>
+          <div class="frow"><div class="fg"><label>Email</label><input type="email" id="b-em" placeholder="jean@email.com"></div><div class="fg"><label>Téléphone / WhatsApp</label><input type="tel" id="b-ph" placeholder="+33 6 12 34 56 78"></div></div>
+          <div class="frow"><div class="fg"><label>Date d'Arrivée</label><input type="date" id="b-ar"></div><div class="fg"><label>Date de Départ</label><input type="date" id="b-de"></div></div>
+          <div class="frow"><div class="fg"><label>Adultes</label><select id="b-ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div><div class="fg"><label>Enfants</label><select id="b-ch"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div></div>
+          <div class="fg"><label>Nationalité</label><input type="text" placeholder="Française, Camerounaise…"></div>
+          <div class="bnav"><button class="bbn bbn-pv" onclick="pvStep(2)"><i class="fas fa-arrow-left"></i> Retour</button><button class="bbn bbn-nx" onclick="nxtStep(2)">Suivant <i class="fas fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- PANEL 3 -->
+        <div class="bpanel" id="bp3">
+          <h3 class="ftitle">Services Additionnels</h3>
+          <p class="fsub">Personnalisez votre séjour avec nos options premium</p>
+          <div class="fg"><label>Hébergement</label><select id="b-ht"><option>Hôtel Standard (inclus)</option><option>Hôtel 4 étoiles (+180 €/nuit)</option><option>Hôtel 5 étoiles (+350 €/nuit)</option><option>Écolodge en forêt (+120 €/nuit)</option><option>Camp Safari traditionnel (+250 €/nuit)</option></select></div>
+          <div class="fg"><label>Guide Touristique</label><select><option>Guide de groupe (inclus)</option><option>Guide privé certifié (+200 €)</option><option>Guide-Expert bilingue (+350 €)</option></select></div>
+          <div class="fg"><label>Transport sur Place</label><select><option>Véhicule partagé (inclus)</option><option>4x4 privé avec chauffeur (+300 €)</option><option>Minibus climatisé (+450 €)</option></select></div>
+          <div class="fg"><label>Activités Spéciales</label><select><option>Circuit standard (inclus)</option><option>Plongée sous-marine Kribi (+180 €)</option><option>Survol en hélicoptère (+600 €)</option><option>Baptême de randonnée nocturne (+90 €)</option></select></div>
+          <div class="fg"><label>Remarques &amp; Demandes Spéciales</label><textarea placeholder="Régimes alimentaires, anniversaire à célébrer, besoins particuliers…"></textarea></div>
+          <div class="bnav"><button class="bbn bbn-pv" onclick="pvStep(3)"><i class="fas fa-arrow-left"></i> Retour</button><button class="bbn bbn-nx" onclick="nxtStep(3)">Confirmer <i class="fas fa-check"></i></button></div>
+        </div>
+
+        <!-- PANEL 4 -->
+        <div class="bpanel" id="bp4">
+          <div style="text-align:center;padding:36px 0">
+            <div class="conf-ico"><i class="fas fa-check"></i></div>
+            <h3 class="ftitle" style="text-align:center">Réservation Confirmée !</h3>
+            <p style="color:var(--gr);font-size:15px;margin:12px 0 28px;line-height:1.85">Merci pour votre confiance ! Notre équipe vous contactera sous 24h pour finaliser chaque détail de votre voyage de rêve au Cameroun.</p>
+            <div class="conf-ref"><p>📧 Email de confirmation envoyé</p><span>Référence : MBOA-2026-<strong id="bref">0000</strong></span></div>
+            <a class="btn btn-dk" onclick="nav('home')"><i class="fas fa-home"></i> Retour à l'Accueil</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="book-sum">
+        <h4 class="sum-ttl">📋 Récapitulatif</h4>
+        <div class="sum-row"><span class="sum-lbl">Formule</span><span class="sum-val" id="s-pkg">Découverte</span></div>
+        <div class="sum-row"><span class="sum-lbl">Destination</span><span class="sum-val" id="s-dest">À définir</span></div>
+        <div class="sum-row"><span class="sum-lbl">Voyageurs</span><span class="sum-val" id="s-trav">2 adultes</span></div>
+        <div class="sum-row"><span class="sum-lbl">Durée</span><span class="sum-val" id="s-dur">À définir</span></div>
+        <div class="sum-row"><span class="sum-lbl">Hébergement</span><span class="sum-val">Standard inclus</span></div>
+        <div class="sum-total"><span class="sum-tl">Total Estimé</span><span class="sum-tp" id="s-price">850 €</span></div>
+        <div class="sum-note"><p>✅ Réservation sans frais</p><span>Annulation gratuite 48h avant départ</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /BOOKING -->
+
+<!-- ============================================================ ABOUT -->
+<div id="page-about" class="page">
+  <div class="phero">
+    <div class="phero-bg" style="background-image:url('https://images.unsplash.com/photo-1578926288207-a90a5366759d?auto=format&fit=crop&w=1920&q=80')"></div>
+    <div class="phero-ov"></div>
+    <div class="phero-cnt">
+      <span class="stag" style="color:var(--aal)">Notre Histoire</span>
+      <h1>À <em>Propos</em></h1>
+      <p>La passion qui anime Mboa Insider depuis 2018</p>
+      <div class="bc"><span onclick="nav('home')" style="cursor:pointer;color:rgba(255,255,255,.55)">Accueil</span> <i class="fas fa-chevron-right" style="font-size:10px"></i> <span>À Propos</span></div>
+    </div>
+  </div>
+  <div class="about-page">
+    <div class="about-intro">
+      <div class="about-txt rv-l">
+        <span class="stag">Notre Mission</span>
+        <h2 class="stitle">Promouvoir un <em>Tourisme Authentique</em></h2>
+        <div class="sline"></div>
+        <p>Mboa Insider est né d'une passion profonde pour le Cameroun et d'une volonté de le faire découvrir au monde entier. "Mboa" signifie <strong>"maison"</strong> en langue bassa — notre pays est notre maison, et nous voulons vous y inviter.</p>
+        <p>Fondée par des Camerounais passionnés du tourisme, notre agence a pour mission de créer des expériences de voyage authentiques, durables et inoubliables qui respectent les communautés locales et valorisent la richesse culturelle et naturelle du Cameroun.</p>
+        <p>Depuis 2018, nous avons accompagné plus de <strong>5 000 voyageurs</strong> venus des quatre coins du monde pour découvrir les merveilles de ce pays extraordinaire.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">
+          <a class="btn btn-g" onclick="nav('booking')"><i class="fas fa-calendar-alt"></i> Réserver</a>
+          <a class="btn btn-dk" onclick="nav('contact')"><i class="fas fa-envelope"></i> Nous Contacter</a>
+        </div>
+      </div>
+      <div class="about-img-w rv-r"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80" alt="Mboa Insider Équipe"></div>
+    </div>
+
+    <div class="vals-sec">
+      <div class="sh rv"><span class="stag">Nos Valeurs</span><h2 class="stitle">Ce qui Nous <em>Définit</em></h2><div class="sline"></div></div>
+      <div class="vals-grid">
+        <div class="vc rv d1"><div class="vc-ico"><i class="fas fa-heart"></i></div><h3 class="vc-t">Authenticité</h3><p class="vc-d">Nous créons des expériences vraies qui vous connectent profondément avec la culture, les gens et la nature du Cameroun, bien au-delà des sentiers battus.</p></div>
+        <div class="vc rv d2"><div class="vc-ico"><i class="fas fa-leaf"></i></div><h3 class="vc-t">Durabilité</h3><p class="vc-d">Nous nous engageons pour un tourisme responsable qui préserve l'environnement naturel et bénéficie directement aux communautés locales.</p></div>
+        <div class="vc rv d3"><div class="vc-ico"><i class="fas fa-star"></i></div><h3 class="vc-t">Excellence</h3><p class="vc-d">Chaque détail de votre voyage est soigneusement planifié et exécuté pour vous garantir une expérience premium, sûre et absolument mémorable.</p></div>
+      </div>
+    </div>
+
+    <div class="team-sec">
+      <div class="sh rv"><span class="stag">Notre Équipe</span><h2 class="stitle">Les <em>Experts</em> Mboa Insider</h2><div class="sline"></div><p class="sdesc">Des passionnés du Cameroun dévoués à vous offrir la meilleure expérience possible</p></div>
+      <div class="team-grid">
+        <div class="tmc rv d1"><img class="tmc-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Emmanuel"><div class="tmc-body"><h4 class="tmc-name">Emmanuel Nkodo</h4><p class="tmc-role">Fondateur &amp; Directeur</p><div class="tmc-soc"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div></div></div>
+        <div class="tmc rv d2"><img class="tmc-img" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80" alt="Astride"><div class="tmc-body"><h4 class="tmc-name">Astride Mbanga</h4><p class="tmc-role">Coordinatrice Voyages</p><div class="tmc-soc"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div></div></div>
+        <div class="tmc rv d3"><img class="tmc-img" src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=400&q=80" alt="Pierre"><div class="tmc-body"><h4 class="tmc-name">Pierre Kamga</h4><p class="tmc-role">Guide Expert Senior</p><div class="tmc-soc"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div></div></div>
+        <div class="tmc rv d4"><img class="tmc-img" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80" alt="Rachelle"><div class="tmc-body"><h4 class="tmc-name">Rachelle Fotso</h4><p class="tmc-role">Relations Clientèle</p><div class="tmc-soc"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /ABOUT -->
+
+<!-- ============================================================ CONTACT -->
+<div id="page-contact" class="page">
+  <div class="phero">
+    <div class="phero-bg" style="background-image:url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1920&q=80')"></div>
+    <div class="phero-ov"></div>
+    <div class="phero-cnt">
+      <span class="stag" style="color:var(--aal)">Parlons</span>
+      <h1>Nous <em>Contacter</em></h1>
+      <p>Notre équipe est à votre écoute 7j/7 pour planifier votre voyage</p>
+      <div class="bc"><span onclick="nav('home')" style="cursor:pointer;color:rgba(255,255,255,.55)">Accueil</span> <i class="fas fa-chevron-right" style="font-size:10px"></i> <span>Contact</span></div>
+    </div>
+  </div>
+  <div class="cont-page">
+    <div class="cont-grid">
+      <div class="cont-info rv-l">
+        <span class="stag">Contact</span>
+        <h2 class="stitle">Planifions <em>Ensemble</em></h2>
+        <div class="sline"></div>
+        <p>Que vous ayez une question sur nos destinations, besoin d'un devis personnalisé ou simplement envie de découvrir le Cameroun, notre équipe est là pour vous accompagner.</p>
+        <div class="cont-items">
+          <div class="ci"><div class="ci-ico"><i class="fas fa-map-marker-alt"></i></div><div class="ci-txt"><strong>Adresse</strong><span>Boulevard de la Liberté, Akwa, Douala, Cameroun</span></div></div>
+          <div class="ci"><div class="ci-ico"><i class="fab fa-whatsapp"></i></div><div class="ci-txt"><strong>WhatsApp &amp; Téléphone</strong><span>+237 699 123 456</span></div></div>
+          <div class="ci"><div class="ci-ico"><i class="fas fa-envelope"></i></div><div class="ci-txt"><strong>Email</strong><span>contact@mboainsider.cm</span></div></div>
+          <div class="ci"><div class="ci-ico"><i class="fas fa-clock"></i></div><div class="ci-txt"><strong>Horaires d'Ouverture</strong><span>Lun–Sam : 8h00 – 18h00 (GMT+1)</span></div></div>
+        </div>
+        <div class="soc-row">
+          <a href="#" class="soc-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="soc-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="soc-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="soc-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="soc-btn" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="cont-form-card rv-r">
+        <h3>Envoyez un Message</h3>
+        <div class="frow"><div class="fg"><label>Prénom</label><input type="text" placeholder="Votre prénom"></div><div class="fg"><label>Nom</label><input type="text" placeholder="Votre nom"></div></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="votre@email.com"></div>
+        <div class="fg"><label>Sujet</label><select><option>Demande d'information générale</option><option>Devis voyage personnalisé</option><option>Réservation de groupe</option><option>Partenariat professionnel</option><option>Autre</option></select></div>
+        <div class="fg"><label>Message</label><textarea style="height:120px" placeholder="Décrivez votre projet de voyage, vos questions ou vos besoins spécifiques…"></textarea></div>
+        <button class="btn-sub" id="c-btn" onclick="contSubmit()"><i class="fas fa-paper-plane"></i> Envoyer le Message</button>
+        <div class="ok-msg" id="c-ok"><i class="fas fa-check-circle"></i> Message envoyé ! Nous vous répondrons dans les 24 heures.</div>
+      </div>
+    </div>
+    <div class="map-w">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127370.03839073516!2d9.671253399999999!3d4.0510564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1061128be2e1fe6d%3A0x92daa1444781c5b4!2sDouala%2C%20Cameroun!5e0!3m2!1sfr!2sfr!4v1706000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</div><!-- /CONTACT -->
+
+<!-- ============================================================ FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <img src="data:image/jpeg;base64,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" alt="Mboa Insider">
+      <p>Votre partenaire de confiance pour découvrir les merveilles authentiques du Cameroun. Tourisme responsable, expériences inoubliables depuis 2018.</p>
+      <div class="ft-soc">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Navigation</h4>
+      <ul class="ft-links">
+        <li><a href="#" onclick="nav('home')">Accueil</a></li>
+        <li><a href="#" onclick="nav('destinations')">Destinations</a></li>
+        <li><a href="#" onclick="nav('booking')">Réservation</a></li>
+        <li><a href="#" onclick="nav('about')">À Propos</a></li>
+        <li><a href="#" onclick="nav('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Destinations</h4>
+      <ul class="ft-links">
+        <li><a href="#" onclick="nav('destinations')">Mont Cameroun</a></li>
+        <li><a href="#" onclick="nav('destinations')">Kribi</a></li>
+        <li><a href="#" onclick="nav('destinations')">Parc de Waza</a></li>
+        <li><a href="#" onclick="nav('destinations')">Chutes Ekom Nkam</a></li>
+        <li><a href="#" onclick="nav('destinations')">Foumban</a></li>
+        <li><a href="#" onclick="nav('destinations')">Réserve de Dja</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Nous Trouver</h4>
+      <ul class="ft-links">
+        <li class="nlink"><i class="fas fa-map-marker-alt"></i>Boulevard de la Liberté, Douala</li>
+        <li class="nlink"><i class="fas fa-phone"></i>+237 699 123 456</li>
+        <li class="nlink"><i class="fas fa-envelope"></i>contact@mboainsider.cm</li>
+        <li class="nlink"><i class="fas fa-clock"></i>Lun–Sam : 8h–18h</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <p>© 2026 <span>Mboa Insider</span>. Tous droits réservés.</p>
+    <p>Conçu avec <span>♥</span> pour le Cameroun · Tourisme Authentique</p>
+  </div>
+</footer>
+
+<script>
+// ========== NAV ==========
+function nav(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const pg=document.getElementById('page-'+p);
+  if(pg){pg.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('[data-p]').forEach(a=>a.classList.toggle('act',a.dataset.p===p));
+  setTimeout(initRv,200);
+}
+
+// ========== NAVBAR SCROLL ==========
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('sc',scrollY>60);
+},{passive:true});
+
+// ========== HERO SLIDER ==========
+let cs=0;
+const slides=[...document.querySelectorAll('.hero-slide')];
+const dots=[...document.querySelectorAll('.hero-dot')];
+function goSlide(n){slides[cs].classList.remove('on');dots[cs].classList.remove('on');cs=n;slides[cs].classList.add('on');dots[cs].classList.add('on');}
+setInterval(()=>goSlide((cs+1)%slides.length),5500);
+
+// ========== MOBILE MENU ==========
+function toggleMenu(){
+  document.getElementById('mob-menu').classList.toggle('open');
+  document.getElementById('mob-ov').classList.toggle('show');
+  document.getElementById('ham').classList.toggle('open');
+}
+
+// ========== SCROLL REVEAL ==========
+function initRv(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        e.target.querySelectorAll&&e.target.querySelectorAll('[data-t]').forEach(animNum);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.13});
+  document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>{if(!el.classList.contains('in'))io.observe(el);});
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<innerHeight&&!el.dataset.an)animNum(el);
+  });
+}
+window.addEventListener('scroll',initRv,{passive:true});
+
+// ========== NUMBER COUNTER ==========
+function animNum(el){
+  if(el.dataset.an)return;el.dataset.an=1;
+  const t=+el.dataset.t,s=el.dataset.s||'',d=2200,t0=performance.now();
+  (function run(now){
+    const p=Math.min((now-t0)/d,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(e*t).toLocaleString()+s;
+    if(p<1)requestAnimationFrame(run);
+  })(performance.now());
+}
+
+// ========== FILTER ==========
+function filt(c,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll('.dfc').forEach(card=>{
+    const show=c==='all'||card.dataset.c===c;
+    card.style.display=show?'block':'none';
+    if(show)card.style.animation='pgIn .4s ease';
+  });
+}
+
+// ========== BOOKING STEPS ==========
+let curStep=1;
+function nxtStep(s){
+  document.getElementById('bp'+s).classList.remove('on');
+  document.getElementById('bs'+s).classList.remove('act');
+  document.getElementById('bs'+s).classList.add('done');
+  curStep=s+1;
+  document.getElementById('bp'+curStep).classList.add('on');
+  document.getElementById('bs'+curStep).classList.add('act');
+  updSum();
+  if(curStep===4)document.getElementById('bref').textContent=Math.floor(1000+Math.random()*9000);
+  document.querySelector('.book-card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function pvStep(s){
+  document.getElementById('bp'+s).classList.remove('on');
+  document.getElementById('bs'+s).classList.remove('act');
+  curStep=s-1;
+  document.getElementById('bp'+curStep).classList.add('on');
+  document.getElementById('bs'+curStep).classList.remove('done');
+  document.getElementById('bs'+curStep).classList.add('act');
+}
+function selPkg(el,name,price){
+  document.querySelectorAll('.pkg').forEach(p=>p.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('s-pkg').textContent=name;
+  document.getElementById('s-price').textContent=price+' €';
+}
+function updSum(){
+  const d=document.getElementById('b-dest');
+  if(d&&d.value)document.getElementById('s-dest').textContent=d.value||'À définir';
+  const a=document.getElementById('b-ad'),c=document.getElementById('b-ch');
+  if(a)document.getElementById('s-trav').textContent=a.value+' adulte(s)'+(c&&c.value!=='0'?', '+c.value+' enfant(s)':'');
+  const ar=document.getElementById('b-ar'),de=document.getElementById('b-de');
+  if(ar&&de&&ar.value&&de.value){
+    const diff=Math.max(1,Math.round((new Date(de.value)-new Date(ar.value))/86400000));
+    document.getElementById('s-dur').textContent=diff+' jour(s)';
+  }
+}
+
+// ========== CONTACT FORM ==========
+function contSubmit(){
+  const btn=document.getElementById('c-btn');
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Envoi en cours…';
+  setTimeout(()=>{btn.style.display='none';document.getElementById('c-ok').style.display='block';},1600);
+}
+
+// ========== NEWSLETTER ==========
+function nlSubmit(btn){
+  const inp=document.getElementById('nl-input');
+  if(inp&&inp.value.includes('@')){
+    btn.textContent='✓ Merci !';btn.style.background='var(--g)';inp.value='';
+  } else {inp&&(inp.style.borderColor='red');setTimeout(()=>inp&&(inp.style.borderColor=''),1500);}
+}
+
+// ========== INIT ==========
+document.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hide');setTimeout(initRv,300);},2300);
+});
+</script>
+</body>
+</html>
